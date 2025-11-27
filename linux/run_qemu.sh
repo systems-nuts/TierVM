@@ -1,0 +1,14 @@
+../qemu/build/qemu-system-x86_64 \
+    -kernel arch/x86/boot/bzImage \
+    -append "root=/dev/sda2 console=ttyS0" \
+    -smp 4 \
+    -m 4.5G \
+    -overcommit mem-lock=on \
+    -device virtio-memsplit-pci \
+    -drive file=x86_rootfs.img,id=disk,if=virtio,cache=none \
+    -enable-kvm \
+    -append "systemd.unified_cgroup_hierarchy=0 console=ttyS0 root=/dev/vda rw earlyprintk=serial,ttyS0" \
+    -netdev user,id=net0,hostfwd=tcp::2222-:22 \
+    -device virtio-net-pci,netdev=net0 \
+    -D qemu.log \
+    -nographic
